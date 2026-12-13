@@ -73,7 +73,7 @@ Details: **`docs/DEPLOYMENT.md`**
 
 ```bash
 cp .env.example .env
-docker compose up -d --build
+docker compose --profile stack up -d --build
 curl -sS http://127.0.0.1:8080/health
 ```
 

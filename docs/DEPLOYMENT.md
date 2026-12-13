@@ -46,8 +46,10 @@ Stop systemd app first to avoid port conflict on `8765`.
 ```bash
 ssh -p 2053 worker@lovebali.lol
 cd /home/worker/worker53
-GRAFANA_ADMIN_PASSWORD='<strong>' bash scripts/deploy-vps-monitoring.sh
+bash scripts/deploy-vps-monitoring.sh
 ```
+
+On first run, the script writes a random admin password to `~/.worker53-grafana-admin` on the VPS (user **admin**).
 
 Access Grafana via SSH tunnel — `docs/MONITORING.md`.
 

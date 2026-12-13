@@ -4,6 +4,17 @@ Every change to this website is logged here with date and time (local).
 
 ---
 
+## 2026-12-13 15:20 MSK
+
+**DevOps repo + production deploy**
+
+- Open source: [github.com/worker53/worker53-site](https://github.com/worker53/worker53-site) (`dev` / `prod`)
+- `GET /health` for uptime checks
+- Docker Compose profiles: `stack` (full app) vs `monitoring` (Prometheus, Grafana, Loki on VPS localhost)
+- Deploy: `DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh` — Gentoo is edit/push only; runtime stays on lovebali
+
+---
+
 ## 2026-12-11 13:30 MSK
 
 **Live chat + live bot badges (progressive enhancement)**

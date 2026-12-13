@@ -1,0 +1,29 @@
+# DevOps implementation status
+
+| Phase | Status | Notes |
+|-------|--------|--------|
+| 1 Audit | Done | `docs/AUDIT.md` |
+| 2 Containerization | Done | `Dockerfile`, Compose profiles `stack` / `monitoring` |
+| 3 Web / Nginx | Done | Docker Nginx for `stack`; prod edge = Cloudflare Tunnel + optional Angie :80 |
+| 4 CI/CD | Done | `.github/workflows/*`, secrets documented in `docs/CICD.md` |
+| 5 Monitoring | Done on VPS | `scripts/deploy-vps-monitoring.sh`, localhost bindings |
+| 6 Logging | Done on VPS | Loki + Promtail in monitoring profile |
+| 7 Security | Documented | `docs/SECURITY.md`, dependency review in CI |
+| 8 Ansible | Done | `ansible/playbooks/` — run from operator workstation |
+| 9 Kubernetes lab | Done | `k8s/` — not production |
+| 10 Documentation | Done | `README.md` + `docs/*` |
+
+## Production (lovebali) live components
+
+| Component | How |
+|-----------|-----|
+| Application | `worker53.service` → `127.0.0.1:8765` |
+| Public HTTPS | `cloudflared-worker53.service` |
+| Metrics/logs | Docker `--profile monitoring` (no public ports) |
+
+## Operator actions still manual
+
+- GitHub **production** environment secrets for automated deploy on `prod` push
+- Branch protection rules (`docs/CICD.md`)
+- Alertmanager webhook/email receiver
+- Optional feature-branch preview DNS (`docs/CICD.md`)

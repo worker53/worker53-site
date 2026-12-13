@@ -5,13 +5,27 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-export GRAFANA_ADMIN_PASSWORD="${GRAFANA_ADMIN_PASSWORD:-changeme}"
+PW_FILE="${HOME}/.worker53-grafana-admin"
+if [[ -z "${GRAFANA_ADMIN_PASSWORD:-}" ]]; then
+  if [[ -f "$PW_FILE" ]]; then
+    GRAFANA_ADMIN_PASSWORD="$(<"$PW_FILE")"
+  else
+    GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 16)"
+    printf '%s\n' "$GRAFANA_ADMIN_PASSWORD" >"$PW_FILE"
+    chmod 600 "$PW_FILE"
+    echo "Grafana admin password saved to $PW_FILE (user: admin)" >&2
+  fi
+fi
+export GRAFANA_ADMIN_PASSWORD
 
 chmod +x "$ROOT/scripts/deploy-vps-monitoring.sh" 2>/dev/null || true
 sudo docker compose \
   -f docker-compose.yml \
   -f docker-compose.vps-monitoring.yml \
-  --profile monitoring up -d
+  --profile monitoring up -d --remove-orphans
+
+# Ensure legacy one-shot stack containers are not left running beside systemd
+sudo docker compose -f docker-compose.yml --profile stack stop app nginx 2>/dev/null || true
 
 echo "Grafana:  ssh -p 2053 -L 3000:127.0.0.1:3000 worker@lovebali.lol  →  http://127.0.0.1:3000"
 echo "Prometheus: ssh -L 9090:127.0.0.1:9090 ..."
