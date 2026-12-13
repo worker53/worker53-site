@@ -1,0 +1,23 @@
+# Restart worker53 site (local dev — kill every old server, then start one fresh)
+# Run from anywhere. Copy-paste the whole block into a terminal.
+
+ROOT=/home/worker/projects/_active/my_website
+cd "$ROOT"
+
+# Stop anything serving this site on port 8765 / running server.py
+pkill -f '/home/worker/projects/_active/my_website/server.py' 2>/dev/null
+pkill -f '/home/worker/projects/my_website/server.py' 2>/dev/null
+fuser -k 8765/tcp 2>/dev/null
+sleep 0.3
+
+# Start
+PYTHONUNBUFFERED=1 python3 "$ROOT/server.py"
+
+# Then open:
+#   this machine:  http://127.0.0.1:8765/
+#   LAN (example): http://192.168.1.195:8765/
+#   (LAN IP can change — check with: ip -4 addr show wlp194s0)
+#
+# Stop later: Ctrl+C in that terminal
+#     or:     pkill -f '/home/worker/projects/_active/my_website/server.py'
+#             fuser -k 8765/tcp

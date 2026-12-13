@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Beta placeholder">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <path d="M20 130 L80 30 L140 130 Z" fill="none" stroke="#5cb8a4" stroke-width="3"/>
+  <circle cx="80" cy="88" r="10" fill="#e8e4dc"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="14">beta</text>
+</svg>

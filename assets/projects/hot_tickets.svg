@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="hot tickets">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <path d="M24 88 L56 56 L104 56 L136 88 L104 120 L56 120 Z" fill="#c45c48" opacity="0.85"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="10">tickets</text>
+</svg>

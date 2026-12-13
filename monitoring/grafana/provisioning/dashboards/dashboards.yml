@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: worker53
+    orgId: 1
+    folder: worker53
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

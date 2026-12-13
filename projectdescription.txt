@@ -1,0 +1,8 @@
+this is a private website, which also serves as a showcase of some tech im conencted to. it has a chat, 
+which any website guest can participate in, it has a music player with some music .
+(comment on legitimacy of streaming songs that i have downloaded)
+it has a couple tabs like projects which will showcase some of my projects in the format - picture, name, link (if exists), description.
+put placeholders everywehre if you need to start.
+website also has to have some kind of interesting stats, maybe calling some api for some info from time to time, to shwocase that too.
+the website itself should be extremely easy on the load, maybe no javascript at all if possible. 
+it should load instantly for anyone and should sohw off some skill through taht too. staying minimalist though.

@@ -1,0 +1,23 @@
+[Unit]
+Description=worker53 terminal showcase (zero client JS)
+Documentation=file:///home/worker/worker53/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=worker
+Group=worker
+WorkingDirectory=/home/worker/worker53
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/worker/worker53/.env
+ExecStart=/home/worker/worker53/.venv/bin/python -u server.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

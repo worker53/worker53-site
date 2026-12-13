@@ -1,0 +1,46 @@
+{
+  "live": [
+    {
+      "name": "mp3bezrabot",
+      "link": "https://t.me/mp3bezrabot",
+      "description": "YouTube & SoundCloud → MP3, or text search with inline picks. Always on.",
+      "image": "assets/projects/mp3bezrabot.svg"
+    },
+    {
+      "name": "kruzhok",
+      "link": "https://t.me/llmlain_bot",
+      "description": "Video → Telegram кружок (square note, ≤60s). Drop a clip; get a cropped circle.",
+      "image": "assets/projects/kruzhok.svg"
+    }
+  ],
+  "archive": [
+    {
+      "name": "watcher",
+      "link": "https://t.me/llmombot",
+      "github": "youtube_summary_bot",
+      "description": "YouTube link → short summary and thumbnail from captions (no full download).",
+      "image": "assets/projects/watcher.svg"
+    },
+    {
+      "name": "hot tickets",
+      "link": "https://t.me/llmluffy_bot",
+      "github": "aviasales_tickets_tg_bot",
+      "description": "Origin + destination → top Aviasales fares (direct and connecting) from cache.",
+      "image": "assets/projects/hot_tickets.svg"
+    },
+    {
+      "name": "vocal minority",
+      "link": "https://t.me/vocal_minority_bot",
+      "github": "stt_tts_tg_bot",
+      "description": "Voice or text in → spoken reply. STT, chat with tools, TTS; long voice chunked.",
+      "image": "assets/projects/vocal_minority.svg"
+    },
+    {
+      "name": "vtt",
+      "link": "https://t.me/aniradar_bot",
+      "github": "stt_tg_bot",
+      "description": "Voice, audio, or video note → plain transcript.",
+      "image": "assets/projects/vtt.svg"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: worker53-config
+  namespace: worker53
+data:
+  HOST: "0.0.0.0"
+  PORT: "8765"
+  TRUST_PROXY: "1"
+  PROJECT_STATUS_ENABLED: "0"

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="vtt">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <rect x="32" y="52" width="96" height="12" rx="4" fill="#5a8f7b" opacity="0.5"/>
+  <rect x="32" y="72" width="72" height="12" rx="4" fill="#5a8f7b" opacity="0.7"/>
+  <rect x="32" y="92" width="88" height="12" rx="4" fill="#5a8f7b" opacity="0.9"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="12">vtt</text>
+</svg>

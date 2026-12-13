@@ -1,0 +1,38 @@
+# LAN debug — worker53 site on yellowtable
+#
+# CONFIRMED 2026-11-14:
+#   PC serves OK at http://192.168.1.195:8765/ (local curl 200, no host firewall)
+#   Phone curl → Connection timed out
+#   Phone ping → "Operation not permitted" = Termux ICMP blocked (IGNORE ping)
+#   PC ARP only sees router (.1), never the phone → classic Wi‑Fi CLIENT ISOLATION
+#
+# URL: http://192.168.1.195:8765/
+# SSID: yellowtable
+
+# --- On PHONE (Termux) — get your own IP ---
+#   ip addr show wlan0
+#   # or: ip -4 addr
+# Expect something like 192.168.1.XX/24
+# If you see 192.168.0.x / 10.x / 172.x different from 192.168.1.x → wrong network/guest
+
+# --- Fix A: router (proper) ---
+# Browser on PC: http://192.168.1.1
+# Wi‑Fi settings for "yellowtable" → disable:
+#   AP isolation / Client isolation / Station isolation / Wireless isolation
+#   Guest Wi‑Fi (put phone on main SSID)
+# Save/reboot router, retry curl from phone.
+
+# --- Fix B: hotspot workaround (no router login needed) ---
+# Option B1 — phone hotspot:
+#   Phone: enable hotspot
+#   PC: join that hotspot Wi‑Fi
+#   On PC: ip -4 addr show   # note new IP, e.g. 192.168.43.XX
+#   Restart server (see restart.txt), open http://THAT_IP:8765/ on phone
+#
+# Option B2 — PC hotspot (if NetworkManager allows):
+#   nmcli device wifi hotspot ifname wlp194s0 ssid worker53-tmp password 'temporary1'
+#   Phone joins worker53-tmp, open http://<pc-hotspot-ip>:8765/
+
+# --- While testing, on PC ---
+#   watch -n1 'ip neigh | grep 192.168.1; ss -tn | grep 8765'
+# If isolation is on, phone never appears in neigh and server never logs GET /

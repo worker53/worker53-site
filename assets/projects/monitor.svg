@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="monitor">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <rect x="24" y="44" width="112" height="72" rx="6" fill="#2a323c" stroke="#3d8b7a" stroke-width="2"/>
+  <polyline points="36,96 56,72 76,80 96,52 124,64" fill="none" stroke="#7ec8e3" stroke-width="3"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="10">monitor</text>
+</svg>

@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/messages.json
+data/stats_cache.json
+data/project_status_cache.json
+data/started_at
+nginx/certs/*.pem
+ansible/.ansible/
+k8s/.kind/
+deploy/cloudflared/config.yml
+assets/music/*.wav

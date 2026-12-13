@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="watcher">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <ellipse cx="80" cy="76" rx="52" ry="32" fill="#a67c52" opacity="0.35"/>
+  <circle cx="80" cy="76" r="18" fill="#c9a227"/>
+  <circle cx="80" cy="76" r="8" fill="#070a08"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="11">watch</text>
+</svg>

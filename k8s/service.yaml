@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker53
+  namespace: worker53
+spec:
+  selector:
+    app: worker53
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

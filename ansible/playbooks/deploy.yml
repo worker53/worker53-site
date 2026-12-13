@@ -1,0 +1,34 @@
+---
+- name: Deploy worker53 release tarball
+  hosts: lovebali
+  vars:
+    deploy_dest: "{{ deploy_dest | default('/home/worker/worker53') }}"
+    local_project_root: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Sync project tree
+      ansible.posix.synchronize:
+        src: "{{ local_project_root }}/"
+        dest: "{{ deploy_dest }}/"
+        delete: false
+        rsync_opts:
+          - "--exclude=.venv"
+          - "--exclude=.env"
+          - "--exclude=data/messages.json"
+          - "--exclude=data/started_at"
+      delegate_to: localhost
+      become: false
+
+    - name: Ensure .env exists on server
+      ansible.builtin.stat:
+        path: "{{ deploy_dest }}/.env"
+      register: env_stat
+
+    - name: Warn if missing .env
+      ansible.builtin.debug:
+        msg: "Copy .env.example to {{ deploy_dest }}/.env on the server before first start."
+      when: not env_stat.stat.exists
+
+    - name: Restart worker53
+      ansible.builtin.systemd:
+        name: worker53
+        state: restarted

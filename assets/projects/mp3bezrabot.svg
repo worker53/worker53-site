@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="mp3bezrabot">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <rect x="28" y="48" width="104" height="64" rx="8" fill="#3d8b7a" opacity="0.9"/>
+  <polygon points="72,64 72,96 98,80" fill="#070a08"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="11">mp3</text>
+</svg>

@@ -1,0 +1,21 @@
+[Unit]
+Description=Cloudflare Tunnel → worker53 site (127.0.0.1:8765)
+Documentation=file:///home/worker/worker53/deploy/CLOUDFLARE_TUNNEL.md
+After=network-online.target worker53.service
+Wants=network-online.target
+Requires=worker53.service
+
+[Service]
+Type=simple
+User=worker
+Group=worker
+EnvironmentFile=-/home/worker/worker53/.env
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate tunnel --config /home/worker/worker53/deploy/cloudflared/config.yml run
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=30
+
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

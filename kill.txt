@@ -1,0 +1,6 @@
+# Stop worker53 site (local dev)
+pkill -f '/home/worker/projects/_active/my_website/server.py' 2>/dev/null
+pkill -f '/home/worker/projects/my_website/server.py' 2>/dev/null
+fuser -k 8765/tcp 2>/dev/null
+sleep 0.3
+pgrep -af 'my_website/server.py' || echo done

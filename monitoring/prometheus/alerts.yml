@@ -1,0 +1,27 @@
+groups:
+  - name: worker53
+    rules:
+      - alert: Worker53Down
+        expr: probe_success{job="blackbox", instance=~".*/health"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "worker53 app target unreachable"
+          description: "Prometheus cannot scrape the app health endpoint for 2 minutes."
+
+      - alert: NodeHighCPU
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU on {{ $labels.instance }}"
+
+      - alert: NodeLowDisk
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low disk on {{ $labels.instance }}"

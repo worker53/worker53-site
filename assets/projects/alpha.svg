@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Alpha placeholder">
+  <rect width="160" height="160" fill="#1c2129"/>
+  <circle cx="52" cy="64" r="36" fill="#3d8b7a" opacity="0.85"/>
+  <circle cx="108" cy="96" r="44" fill="#a67c52" opacity="0.45"/>
+  <text x="16" y="144" fill="#b8b3a8" font-family="Georgia, serif" font-size="14">alpha</text>
+</svg>

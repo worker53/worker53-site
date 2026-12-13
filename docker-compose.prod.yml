@@ -1,0 +1,14 @@
+# Production overlay: bind app to localhost only (pair with Cloudflare tunnel or host Angie).
+# Do NOT publish database or internal ports on the public interface.
+services:
+  app:
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      TRUST_PROXY: "1"
+      PROJECT_STATUS_ENABLED: "${PROJECT_STATUS_ENABLED:-1}"
+
+  nginx:
+    profiles: ["edge"]
+    ports:
+      - "127.0.0.1:8080:80"

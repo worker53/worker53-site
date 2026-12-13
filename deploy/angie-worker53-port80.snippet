@@ -1,0 +1,18 @@
+# Port 80 only — worker53 bypasses Cloudflare (Russia-friendly).
+# Insert BEFORE the catch-all "return 301 https" server block in angie.conf.
+# Does not touch 443 / xray / 127.0.0.1:4123.
+
+    server {
+        listen 80;
+        listen [::]:80;
+        server_name worker53.lovebali.lol;
+
+        location / {
+            proxy_pass http://127.0.0.1:8765;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }

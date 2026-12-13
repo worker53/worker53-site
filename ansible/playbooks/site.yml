@@ -1,0 +1,68 @@
+---
+- name: Provision lovebali for worker53
+  hosts: lovebali
+  vars:
+    deploy_dest: "{{ deploy_dest | default('/home/worker/worker53') }}"
+    deploy_user: worker
+  tasks:
+    - name: Install Docker packages
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose-plugin
+        state: present
+        update_cache: true
+      when: ansible_os_family == "Debian"
+
+    - name: Ensure deploy user in docker group
+      ansible.builtin.user:
+        name: "{{ deploy_user }}"
+        groups: docker
+        append: true
+
+    - name: Create deployment directory
+      ansible.builtin.file:
+        path: "{{ deploy_dest }}"
+        state: directory
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_user }}"
+        mode: "0755"
+
+    - name: Install worker53 systemd unit
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../deploy/worker53.service"
+        dest: /etc/systemd/system/worker53.service
+        mode: "0644"
+      notify: Reload systemd
+
+    - name: Enable and start worker53
+      ansible.builtin.systemd:
+        name: worker53
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    - name: Install UFW
+      ansible.builtin.apt:
+        name: ufw
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: UFW — allow SSH port
+      ansible.builtin.command:
+        cmd: "ufw allow {{ ansible_port | default('22') }}/tcp"
+      register: ufw_ssh
+      changed_when: "'Skipping' not in ufw_ssh.stdout"
+      when: ansible_os_family == "Debian"
+
+    - name: UFW — enable
+      ansible.builtin.command:
+        cmd: ufw --force enable
+      register: ufw_enable
+      changed_when: "'already enabled' not in (ufw_enable.stdout | lower)"
+      when: ansible_os_family == "Debian"
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true

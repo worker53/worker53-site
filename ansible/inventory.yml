@@ -1,0 +1,8 @@
+all:
+  hosts:
+    lovebali:
+      ansible_host: lovebali.lol
+      ansible_port: 2053
+      ansible_user: worker
+      ansible_become: true
+      deploy_dest: /home/worker/worker53

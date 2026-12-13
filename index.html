@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="worker53 — web / Telegram bot developer. Live projects, chat, music, stats.">
+  <meta name="theme-color" content="#070a08">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>worker53</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="256x256">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">worker53<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="nav nav-desktop" aria-label="Primary">
+      <a href="#live">live</a>
+      <a href="#stats">stats</a>
+      <a href="#archive">archive</a>
+      <a href="#chat">chat</a>
+      {{MUSIC_NAV_DESKTOP}}
+    </nav>
+  </header>
+
+  <div class="shell">
+    <main class="main" id="main">
+      <section class="intro" aria-label="Intro">
+        <h1>
+          web / telegram bot developer<br>
+          ai inference engineer
+        </h1>
+        <p class="intro-links">
+          <a href="https://github.com/worker53" rel="noopener noreferrer">github.com/worker53</a>
+        </p>
+      </section>
+
+      <section id="live" class="block block-live">
+        <h2 class="block-title"><span class="prompt-inline">./</span>live</h2>
+        <p class="block-lede">Telegram bots that are always running — open a link and they should answer.</p>
+        <ul class="project-list project-list-live">
+          {{PROJECTS_LIVE}}
+        </ul>
+      </section>
+
+      <section id="stats-mob" class="block block-stats stats-panel--mob">
+        <h2 class="block-title"><span class="prompt-inline">./</span>stats</h2>
+        <p class="block-lede">Bot uptime, usage counters, code size — no host internals.</p>
+        {{STATS}}
+      </section>
+
+      <section id="archive" class="block block-archive">
+        <h2 class="block-title"><span class="prompt-inline">./</span>archive</h2>
+        <p class="block-lede">Homelab builds and side tools. Uptime not guaranteed.</p>
+        <ul class="project-list project-list-archive">
+          {{PROJECTS_ARCHIVE}}
+        </ul>
+      </section>
+
+      {{MUSIC_BLOCK}}
+    </main>
+
+    <aside id="stats" class="stats-panel stats-panel--desk" aria-label="Stats">
+      <h2 class="block-title"><span class="prompt-inline">./</span>stats</h2>
+      <p class="block-lede">Bot uptime, usage counters, code size — no host internals.</p>
+      {{STATS}}
+    </aside>
+
+    <aside class="chat-pane" id="chat" aria-label="Chat">
+      <header class="chat-head">
+        <span class="chat-label">chat</span>
+        <div class="identity">
+          <span class="who">{{GUEST_NAME}}</span>
+          <form class="inline-form" method="post" action="/rename">
+            <button type="submit" class="linkish" title="Roll a new name">regen</button>
+          </form>
+        </div>
+      </header>
+
+      {{CHAT_WARN}}
+
+      <ul class="chat-log" aria-live="polite" data-msg-count="{{CHAT_MSG_COUNT}}">
+        {{CHAT_LOG}}
+      </ul>
+
+      <form class="chat-compose" method="post" action="/chat" data-chat-form aria-label="Send a message">
+        <label class="sr-only" for="message">message</label>
+        <textarea id="message" name="message" maxlength="500" rows="2" placeholder="say something…" required></textarea>
+        <button type="submit" class="send">send</button>
+      </form>
+    </aside>
+  </div>
+
+  <nav class="mob-dock" aria-label="Mobile sections">
+    <a href="#main">main</a>
+    <a href="#chat">chat</a>
+    {{MUSIC_NAV_DOCK}}
+    <a href="#live">live</a>
+    <a href="#archive">arc</a>
+    <a href="#stats-mob">stats</a>
+  </nav>
+  <script src="assets/js/live.js" defer></script>
+</body>
+</html>
