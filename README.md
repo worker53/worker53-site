@@ -6,6 +6,7 @@ Terminal-style personal site: live Telegram bots, archive, guest chat, music, ca
 |---|---|
 | **Live** | https://worker53.lovebali.lol |
 | **GitHub** | https://github.com/worker53/worker53-site |
+| **Status** | `docs/IMPLEMENTATION_STATUS.md` |
 | **More bots** | https://github.com/worker53 |
 
 ## Architecture
