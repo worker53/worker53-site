@@ -6,7 +6,7 @@
 | 2 Containerization | Done | `Dockerfile`, Compose profiles `stack` / `monitoring` |
 | 3 Web / Nginx | Done | Docker Nginx for `stack`; prod edge = Cloudflare Tunnel + optional Angie :80 |
 | 4 CI/CD | Done | `.github/workflows/*`, secrets documented in `docs/CICD.md` |
-| 5 Monitoring | Done on VPS | `scripts/deploy-vps-monitoring.sh`, localhost bindings |
+| 5 Monitoring | **Live on VPS** | `probe_success=1` for `http://127.0.0.1:8765/health`; UIs on localhost only |
 | 6 Logging | Done on VPS | Loki + Promtail in monitoring profile |
 | 7 Security | Documented | `docs/SECURITY.md`, dependency review in CI |
 | 8 Ansible | Done | `ansible/playbooks/` — run from operator workstation |
