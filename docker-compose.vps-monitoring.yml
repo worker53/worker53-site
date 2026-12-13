@@ -10,3 +10,4 @@ services:
   blackbox-exporter:
     network_mode: host
     pid: host
+    networks: !reset null
