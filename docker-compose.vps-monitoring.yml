@@ -1,13 +1,14 @@
-# Monitoring on lovebali while worker53 runs under systemd (not the app container).
-# worker53 listens on 127.0.0.1 only — blackbox must use the host network to probe it.
+# Monitoring on lovebali while worker53 runs under systemd (127.0.0.1:8765).
+# Prometheus + blackbox use the host network so probes can reach localhost.
 services:
   prometheus:
+    network_mode: host
+    networks: !reset null
+    ports: !reset null
     volumes:
       - ./monitoring/prometheus/prometheus-vps.yml:/etc/prometheus/prometheus.yml:ro
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
 
   blackbox-exporter:
     network_mode: host
-    pid: host
     networks: !reset null
+    pid: host
