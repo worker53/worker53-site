@@ -20,6 +20,14 @@
    - Required reviewers (optional)
    - Secrets below
 
+## GitHub Actions deploy failures
+
+If **Deploy production** fails immediately, the repository is missing the secrets below (expected until you configure them). Application deploy from your machine still works:
+
+```bash
+DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
+```
+
 ## Secrets (`Settings → Secrets and variables → Actions`)
 
 | Secret | Example |
