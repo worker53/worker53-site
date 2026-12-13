@@ -49,6 +49,8 @@ See **`docs/AUDIT.md`** for the full infrastructure audit.
 
 ## Local development
 
+Optional — **production runs only on the VPS**. On a dev machine you may use Python or Docker; nothing needs to be installed on Gentoo for deploy.
+
 ```bash
 cd my_website
 cp .env.example .env   # adjust for local; PROJECT_STATUS_ENABLED=0 if no systemd
@@ -58,6 +60,14 @@ bash restart.txt
 ```
 
 Health: http://127.0.0.1:8765/health
+
+## Production deploy (VPS)
+
+```bash
+DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
+```
+
+Details: **`docs/DEPLOYMENT.md`**
 
 ## Docker
 

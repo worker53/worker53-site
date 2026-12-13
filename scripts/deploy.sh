@@ -26,11 +26,16 @@ tar -C "$ROOT" -czf - \
   --exclude='data/project_status_cache.json' \
   . | "${SSH[@]}" "$REMOTE" "tar -C '$DEST' -xzf -"
 
-if [[ -f "$ROOT/.env" ]]; then
+if [[ -f "$ROOT/.env" ]] && [[ "${DEPLOY_SKIP_LOCAL_ENV:-0}" != "1" ]]; then
   "${SCP[@]}" "$ROOT/.env" "$REMOTE:$DEST/.env"
   "${SSH[@]}" "$REMOTE" "chmod 600 '$DEST/.env'"
-else
-  echo "warning: no local .env — copy .env.example on the server before first start" >&2
+elif [[ ! -f "$ROOT/.env" ]] || [[ "${DEPLOY_SKIP_LOCAL_ENV:-0}" == "1" ]]; then
+  "${SSH[@]}" "$REMOTE" "test -f '$DEST/.env' || { echo 'missing server .env — copy .env.example on the server' >&2; exit 1; }"
+  if [[ "${DEPLOY_SKIP_LOCAL_ENV:-0}" == "1" ]]; then
+    echo "DEPLOY_SKIP_LOCAL_ENV=1 — kept existing $DEST/.env on server" >&2
+  else
+    echo "warning: no local .env — using server $DEST/.env" >&2
+  fi
 fi
 
 # Production keys (do not rely on local TRUST_PROXY=0 overwriting tunnel settings)

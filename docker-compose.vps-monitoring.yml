@@ -1,0 +1,9 @@
+# Monitoring on lovebali while worker53 runs under systemd (not the app container).
+services:
+  prometheus:
+    volumes:
+      - ./monitoring/prometheus/prometheus-vps.yml:/etc/prometheus/prometheus.yml:ro
+
+  blackbox-exporter:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

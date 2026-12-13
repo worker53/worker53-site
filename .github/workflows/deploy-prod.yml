@@ -25,6 +25,7 @@ jobs:
       - name: Sync application (systemd path)
         env:
           DEPLOY_SSH_KEY: ~/.ssh/deploy_key
+          DEPLOY_SKIP_LOCAL_ENV: "1"
           REMOTE: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
           SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT }}
           DEPLOY_DEST: ${{ secrets.DEPLOY_DEST }}

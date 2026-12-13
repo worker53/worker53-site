@@ -1,10 +1,21 @@
 # Monitoring and alerting
 
-## Docker profile (lab or optional on VPS)
+## Docker profile
+
+**Full stack (app in Docker):**
 
 ```bash
 docker compose --profile monitoring up -d
 ```
+
+**VPS — app on systemd, metrics in Docker:**
+
+```bash
+cd /home/worker/worker53
+GRAFANA_ADMIN_PASSWORD='<strong>' bash scripts/deploy-vps-monitoring.sh
+```
+
+Uses `docker-compose.vps-monitoring.yml` so blackbox probes `host.docker.internal:8765`.
 
 | Service | URL (localhost) |
 |---------|-----------------|
