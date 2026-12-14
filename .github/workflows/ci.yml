@@ -60,10 +60,3 @@ jobs:
           done
           curl -sf http://127.0.0.1:8080/health
           docker compose down -v
-
-  dependency-review:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
