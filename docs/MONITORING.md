@@ -12,10 +12,10 @@ docker compose --profile monitoring up -d
 
 ```bash
 cd /home/worker/worker53
-GRAFANA_ADMIN_PASSWORD='<strong>' bash scripts/deploy-vps-monitoring.sh
+bash scripts/deploy-vps-monitoring.sh
 ```
 
-Uses `docker-compose.vps-monitoring.yml` so blackbox probes `host.docker.internal:8765`.
+Uses `docker-compose.vps-monitoring.yml`: Prometheus and blackbox on **host network** so probes can reach `http://127.0.0.1:8765/health` (systemd app).
 
 | Service | URL (localhost) |
 |---------|-----------------|
@@ -27,7 +27,7 @@ Uses `docker-compose.vps-monitoring.yml` so blackbox probes `host.docker.interna
 
 - **Node Exporter** — CPU, memory, disk, network
 - **cAdvisor** — container CPU/memory
-- **Blackbox** — HTTP GET `http://app:8765/health`
+- **Blackbox** — HTTP GET `/health` (target `127.0.0.1:8765` on VPS)
 
 ## Alerts (`monitoring/prometheus/alerts.yml`)
 
@@ -37,7 +37,7 @@ Uses `docker-compose.vps-monitoring.yml` so blackbox probes `host.docker.interna
 | `NodeHighCPU` | CPU > 90% for 10m |
 | `NodeLowDisk` | Root FS < 10% free 15m |
 
-Configure receivers in `monitoring/alertmanager/alertmanager.yml` (webhook, email, Telegram — add in production).
+**Telegram** (live): template `monitoring/alertmanager/alertmanager.yml.template` → `alertmanager.runtime.yml`, secrets in `.env.monitoring`. See below.
 
 ## Production recommendation
 

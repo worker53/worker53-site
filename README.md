@@ -46,7 +46,7 @@ See **`docs/AUDIT.md`** for the full infrastructure audit.
 | `logging/` | Loki + Promtail |
 | `ansible/` | VPS provisioning playbooks |
 | `k8s/` | Local kind/k3d lab only |
-| `docs/` | Security, CI/CD, monitoring, logging |
+| `docs/` | Index in `docs/README.md` |
 
 ## Local development
 
@@ -62,13 +62,13 @@ bash restart.txt
 
 Health: http://127.0.0.1:8765/health
 
-## Production deploy (VPS)
+## Production workflow
 
-```bash
-DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
-```
+1. Change on **`dev`** (or `feature-*`) → PR into **`dev`** → PR **`dev` → `prod`**
+2. Approve **production** deployment in GitHub Actions if prompted
+3. Verify https://worker53.lovebali.lol/health
 
-Details: **`docs/DEPLOYMENT.md`**
+Emergency / manual sync: `DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh` — **`docs/DEPLOYMENT.md`**
 
 ## Docker
 
@@ -90,24 +90,17 @@ Production overlay (localhost bind):
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 ```
 
-## Deploy to lovebali.lol (systemd — current production)
+## First-time VPS setup
 
 VPN stack (`/opt/xray-vps-setup`) is **off limits** — see `deploy/VPN_STACK_DO_NOT_TOUCH.md`.
 
 ```bash
-cp .env.example .env   # TUNNEL_TOKEN / paths — never commit
-bash scripts/deploy.sh
-```
-
-First-time on VPS:
-
-```bash
 ssh -p 2053 worker@lovebali.lol
 sudo bash /home/worker/worker53/scripts/setup-server.sh
-sudo bash /home/worker/worker53/scripts/setup-cloudflared-cli.sh  # if using CLI tunnel
+sudo bash /home/worker/worker53/scripts/setup-cloudflared-cli.sh
 ```
 
-Public HTTPS: **`deploy/CLOUDFLARE_TUNNEL.md`**.
+Server `.env` from `.env.example` (never commit). Public HTTPS: **`deploy/CLOUDFLARE_TUNNEL.md`**.
 
 ## CI/CD
 

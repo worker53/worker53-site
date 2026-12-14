@@ -95,3 +95,20 @@ flowchart LR
 - One-time `sudo` for systemd / Angie snippets on VPS
 - GitHub repository settings (branch protection, environments, secrets)
 - Optional: Alertmanager webhook / email credentials
+
+---
+
+## Post-upgrade snapshot (2026-12-14)
+
+Historical “before” tables above describe the pre-DevOps baseline. **Current state:**
+
+| Item | Status |
+|------|--------|
+| Git | https://github.com/worker53/worker53-site (`dev` / `prod`) |
+| Deploy | Actions on `prod` merge + manual `scripts/deploy.sh` |
+| `/health` | Public via tunnel |
+| Monitoring | Prometheus/Grafana/Loki on VPS (`--profile monitoring`, localhost) |
+| Alerts | Telegram via Alertmanager + `.env.monitoring` |
+| Branch rules | Rulesets on `prod` and `dev` |
+
+Remaining gaps: feature preview subdomains, optional direct HTTPS on :443 (xray window), Ansible applied on host, off-site backups. See `docs/IMPLEMENTATION_STATUS.md`.

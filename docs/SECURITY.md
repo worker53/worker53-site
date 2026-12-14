@@ -22,15 +22,15 @@
 
 ## Secrets
 
-- Never commit `.env`, tunnel tokens, or `deploy/cloudflared/config.yml`.
-- GitHub Actions: `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_PORT`, `DEPLOY_DEST`, `DEPLOY_HEALTH_URL`.
-- File mode **600** for `.env` on server (`deploy.sh` enforces).
+- Never commit `.env`, `.env.monitoring`, tunnel tokens, or `deploy/cloudflared/config.yml`.
+- GitHub Actions deploy secrets listed in `docs/CICD.md` (repository settings only).
+- File mode **600** for `.env` and `.env.monitoring` on server; `alertmanager.runtime.yml` is **644** (readable by container user, contains bot token — VPS-local only).
 
 ## Application
 
 - CSP and rate limits are set in `server.py`.
 - Containers run as UID **1000** (`Dockerfile`).
-- CI runs **dependency-review** on pull requests (Python stdlib — low supply-chain surface).
+- CI: syntax check + Docker smoke tests (stdlib app — minimal dependency surface).
 
 ## Backups
 

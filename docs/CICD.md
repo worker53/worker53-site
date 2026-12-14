@@ -8,21 +8,16 @@
 | `dev` | Integration |
 | `prod` | Production deploy target |
 
-## GitHub settings (manual)
+## GitHub settings
+
+Configured on **worker53/worker53-site** (update here if you fork or recreate the repo):
 
 1. **Default branch:** `dev`
-2. **Branch protection — `prod`:**
-   - Require pull request before merge
-   - Require status checks: **CI** (`lint-and-test`, `docker`)
-   - Restrict who can push
-3. **Branch protection — `dev`:** require PR + CI (recommended)
-4. **Environment `production`:**
-   - Required reviewers (optional)
-   - Secrets below
+2. **Rulesets — `prod` and `dev`:** PR required, status checks **`lint-and-test`** and **`docker`** (workflow **CI**)
+3. **Environment `production`:** required reviewer before deploy; deployment branches limited to **`prod`**
+4. **Repository Actions secrets** — see table below
 
-## GitHub Actions deploy failures
-
-If **Deploy production** fails immediately, the repository is missing the secrets below (expected until you configure them). Application deploy from your machine still works:
+Manual deploy fallback (secrets missing or emergency):
 
 ```bash
 DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
@@ -37,7 +32,9 @@ DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
 | `DEPLOY_SSH_PORT` | `2053` |
 | `DEPLOY_USER` | `worker` |
 | `DEPLOY_DEST` | `/home/worker/worker53` |
-| `DEPLOY_HEALTH_URL` | `https://worker53.lovebali.lol/` |
+| `DEPLOY_HEALTH_URL` | `https://worker53.lovebali.lol/health` |
+
+Monitoring secrets (`.env.monitoring`) are **not** in GitHub — push with `scripts/push-monitoring-secrets.sh` after token/chat id changes.
 
 ## Workflows
 
@@ -50,7 +47,7 @@ DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
 ## Rollback
 
 1. Revert merge commit on `prod` and push, **or**
-2. SSH: `cd /home/worker/worker53 && git checkout <sha>` (after git deployed on server), `sudo systemctl restart worker53`
+2. SSH: re-run `DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh` from a known-good tag/commit, or restore `/home/worker/worker53` from backup
 3. Verify `DEPLOY_HEALTH_URL`
 
 Today’s primary production path remains **systemd**; optional Docker migration: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d` on the VPS after you accept a brief cutover.
