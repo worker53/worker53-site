@@ -6,6 +6,8 @@ data/messages.json
 data/stats_cache.json
 data/project_status_cache.json
 data/started_at
+.env.monitoring
+monitoring/alertmanager/alertmanager.runtime.yml
 nginx/certs/*.pem
 ansible/.ansible/
 k8s/.kind/

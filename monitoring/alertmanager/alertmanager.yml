@@ -10,5 +10,5 @@ route:
 
 receivers:
   - name: default
-    # Configure webhook or email in production — see docs/MONITORING.md
+    # Production: rendered to alertmanager.runtime.yml from alertmanager.yml.template — see docs/MONITORING.md
     webhook_configs: []
