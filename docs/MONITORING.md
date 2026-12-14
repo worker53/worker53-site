@@ -48,3 +48,17 @@ ssh -p 2053 -L 3000:127.0.0.1:3000 worker@lovebali.lol
 ```
 
 Do not expose Prometheus/Grafana on the public Internet without authentication and TLS.
+
+## Telegram alerts (Alertmanager)
+
+On the VPS, create `.env.monitoring` (gitignored) with the monitor bot token and your numeric chat id:
+
+```bash
+# From Gentoo (repo root) — once, or when token/chat id changes
+bash scripts/sync-monitoring-env.sh YOUR_NUMERIC_CHAT_ID
+DEPLOY_SKIP_LOCAL_ENV=1 bash scripts/deploy.sh
+bash scripts/push-monitoring-secrets.sh
+ssh -p 2053 worker@lovebali.lol 'cd /home/worker/worker53 && bash scripts/deploy-vps-monitoring.sh'
+```
+
+`deploy-vps-monitoring.sh` renders `alertmanager.runtime.yml` from the template (secrets stay off git).

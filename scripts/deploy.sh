@@ -20,6 +20,8 @@ tar -C "$ROOT" -czf - \
   --exclude='.venv' \
   --exclude='__pycache__' \
   --exclude='.env' \
+  --exclude='.env.monitoring' \
+  --exclude='monitoring/alertmanager/alertmanager.runtime.yml' \
   --exclude='data/messages.json' \
   --exclude='data/started_at' \
   --exclude='data/stats_cache.json' \

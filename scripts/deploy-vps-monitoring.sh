@@ -18,6 +18,22 @@ if [[ -z "${GRAFANA_ADMIN_PASSWORD:-}" ]]; then
 fi
 export GRAFANA_ADMIN_PASSWORD
 
+ENV_FILE="$ROOT/.env.monitoring"
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "Missing $ENV_FILE — copy .env.monitoring.example (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID)" >&2
+  exit 1
+fi
+set -a
+# shellcheck disable=SC1090
+source "$ENV_FILE"
+set +a
+: "${TELEGRAM_BOT_TOKEN:?}"
+: "${TELEGRAM_CHAT_ID:?}"
+export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
+envsubst <"$ROOT/monitoring/alertmanager/alertmanager.yml.template" >"$ROOT/monitoring/alertmanager/alertmanager.runtime.yml"
+chmod 600 "$ROOT/.env.monitoring"
+chmod 644 "$ROOT/monitoring/alertmanager/alertmanager.runtime.yml"
+
 chmod +x "$ROOT/scripts/deploy-vps-monitoring.sh" 2>/dev/null || true
 sudo docker compose \
   -f docker-compose.yml \
