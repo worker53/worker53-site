@@ -1,8 +1,9 @@
-# Phase 1 — Infrastructure audit (worker53 / `my_website`)
+# Infrastructure audit (worker53 / `my_website`)
 
-**Date:** 2026-12-13  
-**VPS:** `lovebali.lol` (SSH port **2053**, user `worker`)  
-**Public site:** https://worker53.lovebali.lol (verified HTTP **200**)
+**Last updated:** 2026-12-14  
+**VPS:** `lovebali.lol` (SSH **2053**, user `worker`)  
+**Public site:** https://worker53.lovebali.lol · https://worker53.lovebali.lol/health  
+**Source:** https://github.com/worker53/worker53-site
 
 ## Architecture overview
 
@@ -14,101 +15,83 @@ flowchart LR
   App[worker53 Python HTTP :8765]
   Angie[Angie :80 / :4123]
   Xray[xray :443 REALITY VPN]
+  Mon[Docker monitoring profile]
 
   User --> CF --> CFD --> App
   User -.->|A record HTTP RU path| Angie --> App
   User -.->|VPN clients| Xray --> Angie
+  Mon -.->|probe 127.0.0.1:8765| App
 ```
 
 | Layer | Technology |
 |-------|------------|
 | Application | Single **Python 3.12** process — `http.server` SSR + JSON APIs |
 | Frontend | Static HTML/CSS + optional `assets/js/live.js` (no bundler) |
-| Backend | Same process (`server.py`); no separate API service |
-| Data | JSON files under `data/` (chat, caches, projects metadata) |
-| Peer integrations | GitHub API, optional `systemctl` status for `mp3bezrabot` / `kruzhok` |
-| Public HTTPS (today) | **Cloudflare Tunnel** → `127.0.0.1:8765` |
-| Alternate edge | Angie **port 80** snippet; **443** reserved for **xray** home VPN |
+| Data | JSON under `data/` (chat, caches, projects metadata) |
+| Public HTTPS | **Cloudflare Tunnel** → `127.0.0.1:8765` |
+| Alternate edge | Angie **:80** (optional); **:443** = **xray** home VPN — do not repurpose casually |
+| Observability | Prometheus stack + Loki on VPS (localhost bindings); Telegram via Alertmanager |
 
-**Related services on VPS (same host, separate repos):** `kruzhok.service`, `mp3bezrabot.service`, Docker stacks under `/opt/xray-vps-setup` (Angie + xray).
+**Co-located on VPS (other repos):** `kruzhok`, `mp3bezrabot`, `/opt/xray-vps-setup` (Angie + xray).
 
-## Repository state (before DevOps upgrade)
+## Current state (as implemented)
 
-| Item | Status |
+| Area | Status |
 |------|--------|
-| Git repository | **Missing** locally (deploy via `scripts/deploy.sh` tar+rsync) |
-| Dockerfile / Compose | **Missing** |
-| Nginx in repo | **Missing** (host uses Angie for optional HTTP) |
-| GitHub Actions | **Missing** |
-| Prometheus / Grafana / Loki | **Missing** |
-| Ansible | **Missing** |
-| Kubernetes manifests | **Missing** |
-| Automated tests | **Missing** |
-| `/health` endpoint | **Missing** (added in Phase 2) |
-| systemd unit + cloudflared docs | **Implemented** |
-| `.env.example` + deploy scripts | **Implemented** |
-| VPN safety documentation | **Implemented** |
+| Git / GitHub | **Live** — `dev` / `prod`, https://github.com/worker53/worker53-site |
+| Dockerfile / Compose | **In repo** — profiles `stack` (app+Nginx) and `monitoring` |
+| Production app runtime | **systemd** `worker53.service` on `127.0.0.1:8765` (not the Compose `app` container) |
+| Nginx in repo | **Docker lab / `stack` profile**; production edge = tunnel + optional host Angie |
+| `/health` | **Live** (public via tunnel) |
+| CI | **Live** — `lint-and-test`, `docker` on PRs / `dev` push |
+| CD | **Live** — merge to `prod` → Actions → `deploy.sh` + health check |
+| Branch rules | **Live** — rulesets on `prod` and `dev`; `production` environment + reviewer |
+| Monitoring on VPS | **Live** — Prometheus, Grafana, node-exporter, cAdvisor, blackbox |
+| Logging on VPS | **Live** — Loki + Promtail (monitoring profile) |
+| Alerting | **Live** — Telegram (monitor bot; `.env.monitoring` on VPS, not in git) |
+| Ansible / k8s | **In repo** — playbooks and lab manifests; **not** applied to production migration |
+| Automated tests | **CI smoke only** (compile, Docker/Compose); no pytest suite |
+| systemd + cloudflared docs | **Live** (unchanged pattern) |
+| VPN safety docs | **Live** — `deploy/VPN_STACK_DO_NOT_TOUCH.md` |
+
+Day-to-day status checklist: **`docs/IMPLEMENTATION_STATUS.md`**.
 
 ## Build and dependencies
 
-- **Dependencies:** Python **stdlib only** (no `requirements.txt`; `install-venv.sh` creates empty venv via `uv` or `venv`).
-- **Build:** None; run `python server.py` or systemd `ExecStart`.
-- **Assets:** Large demo `.wav` files excluded from Docker context / git via `.gitignore`.
+- **Dependencies:** Python **stdlib only** (no `requirements.txt`; `install-venv.sh` via `uv` or `venv`).
+- **Build:** None for the app; Docker builds a slim runtime image for lab/CI.
+- **Assets:** Large `.wav` files excluded from git / Docker context.
 
 ## Secrets and configuration
 
 | Secret / config | Handling |
 |-----------------|----------|
 | `TUNNEL_TOKEN` / cloudflared cert | Server `.env` or `~/.cloudflared/` — **not in git** |
-| Cloudflare credentials | External (dashboard / CLI login) |
+| Deploy / tunnel / app | `/home/worker/worker53/.env` — preserved on deploy (`DEPLOY_SKIP_LOCAL_ENV=1`) |
+| Monitoring / Telegram | `/home/worker/worker53/.env.monitoring` — `scripts/push-monitoring-secrets.sh` |
+| GitHub Actions | Repository secrets — `docs/CICD.md` |
 | Chat `messages.json` | Preserved on deploy (excluded from tar sync) |
 
-## CI/CD and branching (target)
+## Residual risks and open gaps
 
-| Item | Status |
-|------|--------|
-| `feature-*` → `dev` → `prod` | **Documented**; branches to be created on GitHub |
-| PR CI | **Added** in `.github/workflows/ci.yml` |
-| Deploy on `prod` merge | **Added** (uses existing `deploy.sh` + secrets) |
-| Feature preview subdomains | **Partial** — requires Cloudflare wildcard / tunnel ingress (documented only) |
+| Topic | Notes |
+|-------|--------|
+| **443 / direct browser HTTPS** | Still tied to xray REALITY; needs maintenance window to change — `deploy/HTTPS_PLAN.md` |
+| **Russia / no VPN** | Cloudflare proxied tunnel often blocked; HTTP :80 Angie path documented |
+| **Deploy model** | Tar over SSH + systemd restart (and CI wrapper), not immutable image digests on prod |
+| **Feature preview envs** | Not automated — needs Cloudflare wildcard / tunnel ingress |
+| **Host hardening** | Documented; Ansible `site.yml` not run as standard provision |
+| **Backups** | Documented; no automated off-site backup job in this repo |
+| **journald → Loki** | Container/Docker logs in Loki; not all host systemd units shipped to Loki |
 
-## Monitoring and logging (production host)
+**Resolved since baseline (2026-12-13):** no git for the site, no CI/CD, no `/health`, no centralized metrics/logs on VPS, no Telegram alerts, no branch protection.
 
-| Item | Status |
-|------|--------|
-| Host metrics | **Not deployed** (Docker monitoring profile added for lab/VPS optional) |
-| Centralized logs | **journald** + container logs for xray/angie; **no Loki** on prod yet |
-| Uptime check | External curl / manual |
+## Baseline snapshot (2026-12-13, historical)
 
-## Problems and risks
+Before the DevOps upgrade, the site shipped only via `scripts/deploy.sh` to `/home/worker/worker53` with no GitHub repo, no Docker/CI/monitoring in tree, and no health endpoint. That baseline is superseded by the **Current state** table above; kept here only as a timeline reference.
 
-1. **No version control for the site** — drift between laptop and `/home/worker/worker53`.
-2. **Deploy is imperative** — tar over SSH, not declarative image digests.
-3. **443 contention** — cannot add naive Nginx on 443 without coordinating **xray** maintenance (`deploy/VPN_STACK_DO_NOT_TOUCH.md`).
-4. **No health URL** for monitors (fixed with `/health`).
-5. **`gh` keyring token invalid** on dev machine — SSH git to GitHub still works.
-6. **Russian users** — Cloudflare proxied tunnel often blocked; HTTP :80 path documented.
+## Operator actions outside this repo
 
-## External / manual access required
-
-- Cloudflare DNS and tunnel administration
-- One-time `sudo` for systemd / Angie snippets on VPS
-- GitHub repository settings (branch protection, environments, secrets)
-- Optional: Alertmanager webhook / email credentials
-
----
-
-## Post-upgrade snapshot (2026-12-14)
-
-Historical “before” tables above describe the pre-DevOps baseline. **Current state:**
-
-| Item | Status |
-|------|--------|
-| Git | https://github.com/worker53/worker53-site (`dev` / `prod`) |
-| Deploy | Actions on `prod` merge + manual `scripts/deploy.sh` |
-| `/health` | Public via tunnel |
-| Monitoring | Prometheus/Grafana/Loki on VPS (`--profile monitoring`, localhost) |
-| Alerts | Telegram via Alertmanager + `.env.monitoring` |
-| Branch rules | Rulesets on `prod` and `dev` |
-
-Remaining gaps: feature preview subdomains, optional direct HTTPS on :443 (xray window), Ansible applied on host, off-site backups. See `docs/IMPLEMENTATION_STATUS.md`.
+- Cloudflare DNS and tunnel changes
+- `sudo` on VPS for systemd, Angie snippets, Docker monitoring (already in use)
+- Optional: off-site backups, Ansible provision on rebuild, kind/k8s lab exercises
