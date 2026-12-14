@@ -23,7 +23,7 @@
 
 ## Operator actions still manual
 
-- GitHub **production** environment secrets for automated deploy on `prod` push
-- Branch protection rules (`docs/CICD.md`)
-- Alertmanager webhook/email receiver
+- After each **prod** release, sync **dev** via PR `prod` → `dev` (rulesets block direct push to `dev`)
 - Optional feature-branch preview DNS (`docs/CICD.md`)
+- Optional: Ansible `site.yml` on next VPS rebuild
+- Optional: off-site backups for chat log and server env files
